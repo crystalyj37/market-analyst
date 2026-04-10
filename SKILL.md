@@ -41,10 +41,39 @@ description: >-
 
 1. **WebSearch** — 搜索当日/本周市场要闻和关键数据
 2. **Polymarket** — 搜索相关事件合约，获取市场隐含概率（用于推演决策模式的概率校准）
-3. **tushare_query.py** — A 股和中国市场数据（如可用）
+3. **Tushare** — A 股和中国市场结构化数据，通过 `scripts/tushare_query.py` 调用
 4. **WebFetch** — 抓取特定 URL（分析机构报告、央行声明等）
 
 搜索时使用中英文双语关键词扩大覆盖面。不要基于陈旧数据做分析。
+
+### Tushare 使用规范
+
+前提：环境变量 `TUSHARE_TOKEN` 已配置，tushare 已安装在 conda `tushare` 环境中。
+
+通过 `run_command` 调用，脚本输出 JSON：
+
+```bash
+# 个股基本信息
+./scripts/tushare_query.py stock-info --ts_code 600519.SH
+./scripts/tushare_query.py stock-info --name 贵州茅台
+
+# 日线行情
+./scripts/tushare_query.py daily --ts_code 000001.SZ --start 20260101 --end 20260410
+
+# 财务报表（income / balance / cashflow）
+./scripts/tushare_query.py financials --ts_code 600519.SH --type income --periods 4
+
+# 财务指标（ROE、毛利率等）
+./scripts/tushare_query.py indicators --ts_code 600519.SH --periods 4
+
+# 指数日线
+./scripts/tushare_query.py index --ts_code 000001.SH --start 20260101 --end 20260410
+
+# 概念板块（不带 --name 列出全部；带 --name 查成分股）
+./scripts/tushare_query.py concept --name "人工智能"
+```
+
+错误时返回 `{"error": "...", "fallback": [...]}`，`fallback` 提供 WebSearch 替代查询。
 
 ### Polymarket 使用规范
 

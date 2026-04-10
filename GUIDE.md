@@ -1,5 +1,25 @@
 # Market Analyst 使用指南
 
+## 环境配置（可选）
+
+Tushare 用于获取 A 股结构化数据。不配置也能用（会降级为 WebSearch），但配置后数据更精准。
+
+```bash
+# 1. 安装 tushare（建议独立 conda 环境）
+conda create -n tushare python=3.11 -y
+conda activate tushare
+pip install tushare pandas
+
+# 2. 注册并获取 token: https://tushare.pro/register?reg=7
+# 3. 配置环境变量（写入 shell 配置使其持久化）
+echo 'export TUSHARE_TOKEN="your_token_here"' >> ~/.zshrc
+source ~/.zshrc
+
+# 4. 更新脚本 shebang（指向你的 conda 环境 python）
+# 编辑 scripts/tushare_query.py 第一行，改为你的 python 路径：
+# which python  ← 在 tushare 环境中执行此命令获取路径
+```
+
 ## 快速开始
 
 直接用中文提问即可，skill 会自动判断使用哪种模式。
